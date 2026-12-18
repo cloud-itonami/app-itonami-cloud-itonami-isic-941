@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-941" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-941-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.membershipassociationcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic941" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic941" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Membership Association Administrative Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 941 membership organizations covering enrollment, dues tracking, event scheduling, supply coordination, and staff shift proposals under permanent governor-enforced scope exclusions." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/membership-association-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-941 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-941: cloud-itonami-isic-941" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic941ToRepositoryAnchor",
+    "fromObject": "Isic941SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic941ToCanonicalParent",
+    "fromObject": "Isic941SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-941-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MemberEnrollment": "entityId",
-  "DuesTracking": "entityId",
-  "EventSchedule": "entityId",
-  "SupplyOrder": "entityId",
-  "StaffShiftProposal": "entityId",
-  "SafetyConcernFlag": "entityId"
+  "Isic941SchemeEntry": "schemeEntryId",
+  "Isic941ConceptNode": "conceptNodeId",
+  "Isic941CrosswalkEdge": "crosswalkEdgeId",
+  "Isic941Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-member-enrollment": {
-    "objectType": "MemberEnrollment",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic941SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "send-dues-reminder": {
-    "objectType": "DuesTracking",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic941ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-association-event": {
-    "objectType": "EventSchedule",
-    "primaryKey": "entityId"
-  },
-  "submit-supply-order": {
-    "objectType": "SupplyOrder",
-    "primaryKey": "entityId"
-  },
-  "propose-staff-shift": {
-    "objectType": "StaffShiftProposal",
-    "primaryKey": "entityId"
-  },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcernFlag",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic941CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
